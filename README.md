@@ -25,7 +25,7 @@ Sign in once per computer: LeetCode with `<space>kk`, Claude Code by running `cl
 
 - **Get the latest setup:** run the install command again.
 - **Share a change:** commit and push from `~/.config/nvim`.
-- **Update plugins:** `:Lazy update`, try it, then commit `lazy-lock.json`.
+- **Update plugins:** `:Lazy update`, try it, then commit `lazy-lock.json` (and `lazyvim.json` if it changed).
 - **Check the setup:** `nvim --headless -c "luafile ~/.config/nvim/scripts/check.lua"`
 
 ## Keys
