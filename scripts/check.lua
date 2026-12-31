@@ -51,13 +51,24 @@ end
 
 local function check_plugins()
   local plugins = require("lazy").plugins()
-  local missing = {}
+  local lock = vim.json.decode(table.concat(vim.fn.readfile(vim.fn.stdpath("config") .. "/lazy-lock.json"), "\n"))
+  local missing, other_version = {}, {}
   for _, plugin in ipairs(plugins) do
     if not plugin._.installed then
       table.insert(missing, plugin.name)
+    elseif lock[plugin.name] then
+      local head = vim.system({ "git", "-C", plugin.dir, "rev-parse", "HEAD" }, { text = true }):wait()
+      if vim.trim(head.stdout) ~= lock[plugin.name].commit then
+        table.insert(other_version, plugin.name)
+      end
     end
   end
   report_list("Plugins", #plugins, missing)
+  if #other_version == 0 then
+    report(true, "Plugin versions: match lazy-lock.json")
+  else
+    report(false, "Plugin versions: different from lazy-lock.json for " .. table.concat(other_version, ", "))
+  end
 end
 
 local function check_parsers()

@@ -122,7 +122,7 @@ get_config() {
   step "Config"
   if [ -d "$CONFIG/.git" ] && is_this_repo; then
     git -C "$CONFIG" pull --ff-only --quiet </dev/null ||
-      fail "could not update $CONFIG. Commit or undo your local changes there, then run this again."
+      fail "could not update $CONFIG. Commit your local changes there, or undo plugin updates with 'git -C $CONFIG checkout lazy-lock.json', then run this again."
     info "Updated $CONFIG."
     return
   fi
@@ -146,8 +146,15 @@ get_config() {
 
 install_plugins() {
   step "Plugins (the exact versions from lazy-lock.json)"
+  local lock="$CONFIG/lazy-lock.json" wanted
   mkdir -p "$(dirname "$LOG")"
-  nvim --headless "+Lazy! restore" +qa </dev/null >"$LOG" 2>&1 || fail "plugins did not install. Details: $LOG"
+  wanted="$(cat "$lock")"
+  # Installing a new plugin rewrites the lockfile with the versions that are on this computer now.
+  # So install first, put the lockfile back, and only then move every plugin to its locked version.
+  nvim --headless +qa </dev/null >"$LOG" 2>&1 || true
+  printf '%s\n' "$wanted" >"$lock"
+  nvim --headless "+Lazy! restore" +qa </dev/null >>"$LOG" 2>&1 || fail "plugins did not install. Details: $LOG"
+  printf '%s\n' "$wanted" >"$lock"
   info "Installed."
 }
 
