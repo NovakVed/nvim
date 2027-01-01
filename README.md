@@ -73,6 +73,14 @@ Sign in to LeetCode once per computer with `<space>kk`.
 | `\i` / `\I` | IPython / run the file, then IPython |
 | `<space>kk` | LeetCode menu |
 | `<space>kr` / `<space>ks` | run / submit the solution |
+| `<space>tr` / `<space>tt` | run the nearest test / all tests in the file |
+
+Tests written as plain `def test_...` functions need pytest in the project, otherwise Neovim reports that no
+tests ran. Add it once per project (run `uv init` first if there is no `pyproject.toml`):
+
+```bash
+uv add --dev pytest
+```
 
 ## Files
 
