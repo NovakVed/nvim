@@ -7,11 +7,6 @@ font-family = "JetBrainsMono Nerd Font"
 font-thicken = true
 scrollback-limit-lines = 10000
 
-# Apple's glass effect behind the terminal (macOS 26 or newer). Neovim paints its own background, so it stays solid.
-# Changing the opacity needs a full restart of Ghostty.
-background-opacity = 0.9
-background-blur = macos-glass-regular
-
 # Space around the text; Neovim's colours still fill the whole window
 window-padding-x = 12
 window-padding-y = 8
