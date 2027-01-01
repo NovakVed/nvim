@@ -1,7 +1,8 @@
 # nvim
 
 My Neovim setup for macOS, built on [LazyVim](https://www.lazyvim.org): Python, LeetCode, debugging and
-tests, with the same editing keys as my IdeaVim setup.
+tests, with the same editing keys as my IdeaVim setup. My [Ghostty](https://ghostty.org) terminal settings are
+here too.
 
 ## Install
 
@@ -14,8 +15,9 @@ On a new Mac it asks for your password once, to install Homebrew. The script:
 1. installs what is missing: Homebrew, Neovim, git, ripgrep, fd, fzf, lazygit, tree-sitter, uv, Python and the
    JetBrainsMono Nerd Font (and adds Homebrew to `~/.zprofile` if it had to install it)
 2. moves an existing Neovim config to `~/.config/nvim.backup-<date>` and downloads this one to `~/.config/nvim`
-3. installs the exact plugin versions from `lazy-lock.json`, then the language tools
-4. checks that everything works and lists anything that is missing
+3. links Ghostty to the settings in this repository (your old Ghostty settings are kept as a backup)
+4. installs the exact plugin versions from `lazy-lock.json`, then the language tools
+5. checks that everything works and lists anything that is missing
 
 Sign in to LeetCode once per computer with `<space>kk`.
 
@@ -25,6 +27,7 @@ Sign in to LeetCode once per computer with `<space>kk`.
 
 - **Get the latest setup:** run the install command again.
 - **Share a change:** commit and push from `~/.config/nvim`.
+- **Change Ghostty:** edit `ghostty/config.ghostty`, then press `Cmd-Shift-,` in Ghostty.
 - **Update plugins:** `:Lazy update`, try it, then commit `lazy-lock.json` (and `lazyvim.json` if it changed).
 - **Check the setup:** `nvim --headless -c "luafile ~/.config/nvim/scripts/check.lua"`
 
@@ -89,6 +92,7 @@ uv add --dev pytest
 | `lua/config/` | options and keys |
 | `lua/plugins/` | `python.lua`, `leetcode.lua`, `editing.lua`, `colorscheme.lua` |
 | `lazyvim.json` | LazyVim extras that are switched on |
+| `ghostty/config.ghostty` | Ghostty settings |
 | `install.sh`, `scripts/check.lua` | installer and self-check |
 
 Based on the [LazyVim starter](https://github.com/LazyVim/starter), Apache License 2.0.

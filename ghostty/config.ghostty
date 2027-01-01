@@ -1,0 +1,11 @@
+# install.sh links Ghostty to this file. After a change, press Cmd-Shift-, in Ghostty to load it.
+# Every option, explained: ghostty +show-config --default --docs
+
+macos-icon = blueprint
+theme = ayu
+font-family = "JetBrainsMono Nerd Font"
+font-thicken = true
+scrollback-limit-lines = 10000
+
+# Left Option works as Alt (Option-j / Option-k in Neovim); right Option still types special characters
+macos-option-as-alt = left

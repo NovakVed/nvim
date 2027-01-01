@@ -5,6 +5,7 @@
 #
 # Safe to run again: it updates the config and only installs what is missing.
 # An existing, different Neovim config is moved to ~/.config/nvim.backup-<date>, never deleted.
+# Existing Ghostty settings are kept the same way, next to the new ones.
 set -euo pipefail
 
 REPO_SLUG="NovakVed/nvim"
@@ -144,6 +145,28 @@ get_config() {
   info "Downloaded to $CONFIG."
 }
 
+# Ghostty reads this file last, so nothing else can override it. A link keeps it the same file as in the repository.
+link_ghostty_settings() {
+  step "Ghostty settings"
+  local folder="$HOME/Library/Application Support/com.mitchellh.ghostty"
+  local settings="$CONFIG/ghostty/config.ghostty" link="$folder/config.ghostty" old backup
+  for old in "$folder/config" "$link"; do
+    if { [ -e "$old" ] || [ -L "$old" ]; } && ! [ "$old" -ef "$settings" ]; then
+      backup="$old.backup-$(date +%Y%m%d-%H%M%S)"
+      mv "$old" "$backup"
+      info "Moved your old settings to $backup."
+    fi
+  done
+  if ! [ "$link" -ef "$settings" ]; then
+    mkdir -p "$folder"
+    ln -s "$settings" "$link"
+  fi
+  info "Linked to $settings."
+  if ! [ -d /Applications/Ghostty.app ] && ! [ -d "$HOME/Applications/Ghostty.app" ]; then
+    info "Ghostty itself is not installed. Get it with: brew install --cask ghostty"
+  fi
+}
+
 install_plugins() {
   step "Plugins (the exact versions from lazy-lock.json)"
   local lock="$CONFIG/lazy-lock.json" wanted
@@ -169,6 +192,7 @@ main() {
   setup_homebrew
   install_tools
   get_config
+  link_ghostty_settings
   install_plugins
   finish_and_check
 
