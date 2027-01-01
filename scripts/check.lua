@@ -1,10 +1,12 @@
--- Installs any missing or half-installed syntax parsers and language tools, then checks that the setup really works.
+-- Installs any missing, half-installed or outdated syntax parsers and language tools, then checks that the setup
+-- really works.
 -- install.sh runs it at the end. Run it yourself any time:
 --   nvim --headless -c "luafile ~/.config/nvim/scripts/check.lua"
 
 local INSTALL_TIMEOUT = 10 * 60 * 1000
 local INSTALL_ATTEMPTS = 3
 local ATTACH_TIMEOUT = 30 * 1000
+local QUERIES = { "highlights", "injections", "folds", "indents", "locals" }
 
 local failed = false
 
@@ -84,6 +86,27 @@ local function check_parsers()
     treesitter.install(langs):wait(INSTALL_TIMEOUT)
   end)
   report_list("Syntax parsers", #wanted, still_missing)
+
+  -- Every version of nvim-treesitter needs its own parser versions. With older ones, opening a file shows errors.
+  for _ = 1, INSTALL_ATTEMPTS do
+    local ok, updated = pcall(function()
+      return treesitter.update():wait(INSTALL_TIMEOUT)
+    end)
+    if ok and updated then
+      break
+    end
+  end
+  local installed = treesitter.get_installed("parsers")
+  local broken = vim.tbl_filter(function(lang)
+    return not vim.iter(QUERIES):all(function(query)
+      return (pcall(vim.treesitter.query.get, lang, query))
+    end)
+  end, installed)
+  if #broken == 0 then
+    report(true, ("Syntax highlighting: works for %d languages"):format(#installed))
+  else
+    report(false, "Syntax highlighting: broken for " .. table.concat(broken, ", "))
+  end
 end
 
 local function wanted_mason_tools()

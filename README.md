@@ -38,7 +38,7 @@ Sign in once per computer: LeetCode with `<space>kk`, Claude Code by running `cl
 | Keys | What it does |
 | --- | --- |
 | `jk` | leave insert mode |
-| `Ctrl-a` / `Ctrl-x` | next / previous value: numbers, dates, `true`/`false`, `yes`/`no`, `on`/`off`, `and`/`or`, `==`/`!=`, weekdays, months |
+| `Ctrl-a` / `Ctrl-x` | next / previous value: numbers, dates, `true`/`false`, `yes`/`no`, `on`/`off`, `==`/`!=`, `&&`/`\|\|`, weekdays, months, and `and`/`or` in Python and Lua |
 | `g Ctrl-a` on selected lines | count up: 1, 2, 3 |
 | `ysiw"`, `cs"'`, `ds"` | add, change, remove surrounding quotes or brackets |
 | `S"` on a selection | surround it |
