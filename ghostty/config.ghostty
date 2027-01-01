@@ -7,5 +7,26 @@ font-family = "JetBrainsMono Nerd Font"
 font-thicken = true
 scrollback-limit-lines = 10000
 
+# Apple's glass effect behind the terminal (macOS 26 or newer). Neovim paints its own background, so it stays solid.
+# Changing the opacity needs a full restart of Ghostty.
+background-opacity = 0.9
+background-blur = macos-glass-regular
+
+# Space around the text; Neovim's colours still fill the whole window
+window-padding-x = 12
+window-padding-y = 8
+window-padding-balance = true
+window-padding-color = extend
+
+# Bring windows, tabs, splits and folders back after quitting
+window-save-state = always
+
+# Notify when a command that took over 30 seconds finishes in a window that is not in front
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 30s
+
+mouse-hide-while-typing = true
+
 # Left Option works as Alt (Option-j / Option-k in Neovim); right Option still types special characters
 macos-option-as-alt = left
