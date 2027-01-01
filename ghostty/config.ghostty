@@ -7,6 +7,12 @@ font-family = "JetBrainsMono Nerd Font"
 font-thicken = true
 scrollback-limit-lines = 10000
 
+# Space around the text; Neovim's colours still fill the whole window
+window-padding-x = 12
+window-padding-y = 8
+window-padding-balance = true
+window-padding-color = extend
+
 # Bring windows, tabs, splits and folders back after quitting
 window-save-state = always
 
