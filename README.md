@@ -1,7 +1,7 @@
 # nvim
 
-My Neovim setup for macOS, built on [LazyVim](https://www.lazyvim.org): Python, LeetCode, debugging, tests and
-Claude Code, with the same editing keys as my IdeaVim setup.
+My Neovim setup for macOS, built on [LazyVim](https://www.lazyvim.org): Python, LeetCode, debugging and
+tests, with the same editing keys as my IdeaVim setup.
 
 ## Install
 
@@ -17,7 +17,7 @@ On a new Mac it asks for your password once, to install Homebrew. The script:
 3. installs the exact plugin versions from `lazy-lock.json`, then the language tools
 4. checks that everything works and lists anything that is missing
 
-Sign in once per computer: LeetCode with `<space>kk`, Claude Code by running `claude`.
+Sign in to LeetCode once per computer with `<space>kk`.
 
 ## Keep computers in sync
 
